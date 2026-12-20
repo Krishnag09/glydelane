@@ -1,0 +1,73 @@
+posts: list[dict] = [
+    {
+        "id": 1,
+        "author": "UintaDB",
+        "title": "insert database here",
+        "content": "this exists for testing only",
+        "date_posted": "April 1, 1970",
+    },
+    {
+        "id": 2,
+        "author": "John Pork",
+        "title": "my pork is delicous and my skin is crisp",
+        "content": "partake of my flesh and gain the continutity that is contained within my grasp",
+        "date_posted": "September 11, 2001",
+    },    
+]
+uvicorn app.main:app --reload --port 800x
+
+curl -X POST http://127.0.0.1:8002/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"email":"test@example.com","password":"secret"}'
+
+curl -X POST http://127.0.0.1:8002/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"test@example.com","password":"secret"}'
+
+curl -X POST http://127.0.0.1:8002/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"test@example.com","password":"wrong"}'
+
+curl http://127.0.0.1:8002/auth/me \
+  -H "Authorization: Bearer PASTE_TOKEN_HERE"
+
+curl -X POST http://127.0.0.1:8002/auth/refresh \
+  -H "Content-Type: application/json" \
+  -d '{"refresh_token":"aVeryLongRandomStringHere..."}'
+
+curl -X POST http://127.0.0.1:8003/auth/logout \
+  -H "Content-Type: application/json" \
+  -d '{"refresh_token":"PASTE_REFRESH_TOKEN_HERE"}'
+
+curl -X POST http://127.0.0.1:8003/auth/forgot-password \
+  -H "Content-Type: application/json" \
+  -d '{"email":"test@example.com"}'
+
+curl -X POST http://127.0.0.1:8003/auth/reset-password \
+  -H "Content-Type: application/json" \
+  -d '{"token":"PASTE_RESET_TOKEN","new_password":"newsecret"}'
+
+curl -X POST http://127.0.0.1:8003/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"test@example.com","password":"newsecret"}'
+
+curl -X POST http://127.0.0.1:8003/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"email":"test@example.com","password":"thisisalongpassword"}'
+
+curl -X POST http://127.0.0.1:8003/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"email":"test2@example.com","password":"short"}'
+
+curl -X POST http://127.0.0.1:8003/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"email":"test@example.com","password":"thisisalongpassword"}'
+
+curl -X POST http://127.0.0.1:8003/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"email":"Test@Example.com","password":"thisisalongpassword"}'
+
+curl -X POST http://127.0.0.1:8003/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"test@example.com","password":"thisisalongpassword"}'
+
